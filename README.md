@@ -7,8 +7,8 @@ JSON 或 frontmatter，任何编辑器可读。
 > wuxing · the w5 five-phase document lifecycle protocol
 > (Propose → Grow → Review → Decide → Archive)
 
-> **状态**：协议 w5:1 为**草案**（评审两轮修毕，受理待落笔）；本仓 0.0.1
-> 未上册。
+> **状态**：协议 w5:1 **受理封卷**（2026-12-27；A-1..A-7 裁定随卷见
+> [spec.md](spec.md) §3.7，A-2 收紧候 w5:2）；本仓 0.0.1 未上册。
 
 ## 定位与血统
 
@@ -96,7 +96,8 @@ moon test --target wasm-gc              # 其余后端同形（wasm / js）
 
 ## 演进位
 
-- **协议收封**：w5:1 草案待受理落笔后藏封；待裁六问见 [spec.md](spec.md) §3.7。
+- **协议演进**：w5:1 已受理封卷（2026-12-27）；A-2 字母族收紧等候补走
+  w5:2——[spec.md](spec.md) §3.7 为裁定 / 候补台账。
 - **编辑器落点**：相位升格为块 attr 供着色 / 大纲过滤；导出面把收 / 藏映射为
   ledger 钉（moonlineage 为首个消费方）。
 - **调度器**：多卷在途 / 藏钉单次有效 / 藏而生回灌——gen 生成，候开役。
