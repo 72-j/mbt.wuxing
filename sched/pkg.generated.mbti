@@ -7,6 +7,8 @@ import {
 }
 
 // Values
+pub let annotation_predicates : Array[String]
+
 pub fn step(MachineSpec, MachineState, Ev, Hlc, (String) -> Bool) -> StepResult
 
 pub fn validate(MachineSpec) -> Array[SpecIssue]
@@ -72,6 +74,19 @@ pub(all) enum Lane {
 }
 
 #derive(Eq, @debug.Debug)
+pub(all) struct Ledger {
+  quads : Array[Token]
+  outcomes : Array[OutcomeToken]
+}
+pub fn Ledger::monotone_violations(Self) -> Array[String]
+pub fn Ledger::new() -> Self
+pub fn Ledger::record_outcome(Self, OutcomeToken) -> Result[Unit, RecordError]
+pub fn Ledger::record_quad(Self, Token) -> Unit
+pub fn Ledger::subject_phase(Self, String) -> @w5.Phase?
+pub fn Ledger::subjects(Self) -> Array[String]
+pub fn Ledger::yin_cells(Self) -> Map[String, YinCell]
+
+#derive(Eq, @debug.Debug)
 pub(all) struct MachineSpec {
   protocol : String
   initial : String
@@ -90,12 +105,35 @@ pub(all) struct MachineState {
 }
 
 #derive(Eq, @debug.Debug)
+pub(all) struct Outcome {
+  status : Status
+  evidence_ref : String
+  metrics : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct OutcomeToken {
+  block_id : Hlc
+  lane : Lane
+  phase : @w5.Phase
+  s : String
+  p : String
+  o : Outcome
+}
+
+#derive(Eq, @debug.Debug)
 pub(all) struct PhasePolicies {
   sheng : ShengPolicy?
   zhang : ZhangPolicy?
   hua : HuaPolicy?
   shou : ShouPolicy?
   cang : CangPolicy?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RecordError {
+  PredicateNotAnnotation(p~ : String)
+  EmptyCorrelation
 }
 
 #derive(Eq, @debug.Debug)
@@ -148,6 +186,14 @@ pub(all) struct StateSpec {
 }
 
 #derive(Eq, @debug.Debug)
+pub(all) enum Status {
+  Ack
+  Nak
+  Stall
+  Snderr
+}
+
+#derive(Eq, @debug.Debug)
 pub(all) struct StepOk {
   arm_index : Int32
   next : MachineState
@@ -175,6 +221,15 @@ pub(all) struct Vocab {
   events : Array[String]
   effects : Array[String]
   predicates : Array[String]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct YinCell {
+  yang_ref : String
+  count : Int32
+  last_status : Status
+  ack_count : Int32
+  lanes : Array[Lane]
 }
 
 #derive(Eq, @debug.Debug)

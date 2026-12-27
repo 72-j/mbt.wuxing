@@ -32,7 +32,7 @@ CJK 单字为正典，数字为 ASCII 场正典；字母与全拼是兼容面（
 | 包 | 职责 | 入口 | 依赖 |
 |---|---|---|---|
 | `w5/` | 协议机面：相位词表与别名归一、块标解析（继承律）、封卷门 | `@w5.parse_mark` / `@w5.scan` / `@w5.check` | 无（纯核） |
-| `sched/` | 调度器方言核：`MachineSpec` 类型系 + 验证器四门（着色 / 单调 / 车道 / 良构）+ 机芯 `step`（换相枪机：查表 / 车道核验 / 化轮 / 换相记账 quads） | `@sched.validate` / `@sched.step` | `w5`（家法；零第三方） |
+| `sched/` | 调度器方言核：`MachineSpec` 类型系 + 验证器四门（着色 / 单调 / 车道 / 良构）+ 机芯 `step`（换相枪机）+ 账 `Ledger`（阴阳两流 append-only + 派生视图） | `@sched.validate` / `@sched.step` / `@sched.Ledger` | `w5`（家法；零第三方） |
 | `sched_toml/` | 方言 TOML 适配：strict 拒未知键 + 车道闭集拒表 + 四族别名归一（经 `w5.alias_table`）→ `MachineSpec` | `@sched_toml.load` | `toml@0.5.0`（唯一第三方面）+ `sched` + `w5` |
 | `examples/consumer_demo/` | 消费示范：宿主切块喂核、读 Report——四例盖全判读面 | `moon run examples/consumer_demo --target native` | 无（模内 `w5`） |
 
@@ -82,6 +82,9 @@ assert_true(report.qualified()) // 已封 ∧ 零违例
 | `Ev` | 结构 | `{lane, event, s?, o?}`——车道报扳机；s/o 数据面注入 |
 | `Token` | 结构 | `{block_id: Hlc, lane, phase, s, p, o}`——迁族 token（恒追加账） |
 | `StepResult` | 枚举 | `Stepped{arm_index, next, quads}` / `Rejected{NoArm·LaneMismatch·GuardBlocked·RoundBudget·UnknownState}` |
+| `@sched.Ledger` | 结构 | 阴阳两流 append-only 账：`record_quad`（阳·机行）/ `record_outcome`（阴·旁门回注，无机无态参数——无枪机） |
+| `@sched.Ledger::yin_cells` | `Ledger -> Map[String, YinCell]` | 阴格视图 = `group_by(阳_ref)` 派生（末阴标终局 / 轮数 / 各轮 lane），恒不落账 |
+| `OutcomeToken` / `Status` | 结构 / 枚举 | 阴 token（p ∈ 注族；o = {status, evidence_ref, metrics}——骨肉分离）；status 采 USA 四值闭集 |
 
 ## 设计边界
 

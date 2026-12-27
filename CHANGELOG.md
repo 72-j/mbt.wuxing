@@ -51,3 +51,19 @@
   UnknownState`——机器不开口，只报。罐 +7（卷宗评审机 fixture 八臂全历：
   时序全历 / 车道 / 查表 / 守卫 / 轮预算 / token 三分组装 / 回放守恒），
   全仓 31 罐四后端绿。
+- **账 `Ledger`（ledger-01 役）**：阴阳两流 append-only——阳流 `quads`
+  （机行，`record_quad`）+ 阴流 `outcomes`（宿主装饰器回注，
+  `record_outcome`）；**配对不合流**（阴.s = 阳_效应引用 join 键，
+  provenance 不糊）；**旁门无枪机**（record_outcome 无机无态参数——物理
+  摸不到臂与态）；阴 token = `(HLC, 执行者 lane, 当时相位, s=效应引用,
+  p∈注族, o={status, evidence_ref, metrics})`——注族闭集
+  executed/failed/skipped/evidenced（B-16 谓词分族）、status 采 USA 四值
+  闭集 Ack/Nak/Stall/Snderr（B-18）、骨肉分离（evidence_ref 只携引用）、
+  结果 = 主张非真理。派生视图三面：`subject_phase`（状态恒派生——主体
+  当前相位 = 末枚阳 token）、`monotone_violations`（per-subject 单调薄
+  校，藏→生卷代 carve-out 合法——step 账恒净，手工导入流才需门）、
+  `yin_cells`（阴格 = `group_by(阳_ref)`：末阴标终局 / 轮数（执行轮
+  1:N 扇形）/ 各轮 lane 留痕——恒派生不落账，聚合落账禁）。罐 +7（step
+  全历落账对拍 / 新卷代新主体〔s 注入〕/ 薄校正负控 + carve-out / 旁门
+  不扰阳折 + 良构拒因 / 两流不合流 / 阴格扇形换 lane / 视图两折恒等），
+  全仓 38 罐四后端绿。
