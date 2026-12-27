@@ -1,0 +1,14 @@
+// dossier_machine:调度器范本机全链示范(拍一·四 wrap-01 役落;B-6:卷宗
+// 评审机是本方言的范本域)。三段演示拍一全链:① TOML 真源 strict 过门
+// (sched_toml)→② 薄壳批量走拍(sched_run:step 机芯 + 阳流账)→③ 效应
+// 执行面回注(宿主 RecordingDecorator 模拟——阴流旁门 record_outcome,
+// 无枪机)→④ 派生视图(subject_phase 末枚 / 单调薄校 / yin_cells 阴格
+// 扇形)。零真 IO(效应执行为打印模拟);跑法:cd wuxing && moon run
+// examples/dossier_machine --target native。
+import {
+  "thy1016/wuxing/sched",
+  "thy1016/wuxing/sched_run",
+  "thy1016/wuxing/w5",
+}
+
+pkgtype(kind: "executable")

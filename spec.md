@@ -1,7 +1,8 @@
 # wuxing spec —— 结构事实与契约
 
-版本：**v0.2**（2026-12-27 用户令回灌增 §六 车道与说话者律〔调度器方言面
-首律，承 B-15 + 四权分置〕；v0.1 立仓卷同日，协议 = w5:1 **受理封卷**
+版本：**v0.3**（2026-12-27 拍一封段增 §七 调度器机面——**B-1..B-18
+入册**〔原 §七 血统顺移 §八〕；v0.2 同日用户令回灌增 §六 车道与说话者
+律〔承 B-15 + 四权分置〕；v0.1 立仓卷同日，协议 = w5:1 **受理封卷**
 〔同日，用户令「收封」——A-1..A-7 裁定随卷见 §3.7，A-2 收紧候 w5:2〕。
 本卷 = moonlineage 茗篇 `wuxing_semantic_protocol_ming` 的精馏入仓形：去案例化，
 留判词。v0 = 茗篇草卷）
@@ -163,7 +164,97 @@
   结果 = 效应面；自己开口报事件 = 该以 `agent:某名` 入 roles 表按 Agent
   车律管起来。
 
-## 七、血统
+## 七、调度器机面（拍一封段；B-1..B-18 入册）
+
+> 判据面 = 设计评审卷 `scheduler_design_review_ming`（本地封卷：化@1..化@11
+> 十一轮 + 收封，**B-1..B-18 十八裁随卷封定**）。本节 = 入册形。码面已落：
+> `sched`（方言核 + 机芯 + 账）/ `sched_toml`（strict 适配）/ `sched_run`
+> （薄壳）/ `examples/dossier_machine`（范本机全链）；B-3 / B-11 两裁候
+> 拍二拍三落码。
+
+### 7.1 四权分置与 step 四铁律
+
+| 权 | 归属 | 内容 |
+|---|---|---|
+| 枪机（合法性） | 库 | (state, ev) → arm 查表 / 相位单调 / 车道核验；**恒不主动发起** |
+| 扳机（触发） | 车道 | AI 报工作 / 人报判 / 机报钟与钉（Ev 携 lane） |
+| 球场（大循环） | 宿主 | 等事件 → step → 派效应 → 循环（**v1 唯一承诺面 = 拉式**） |
+| 踢球（相位内自治） | LLM | 长内自由、机不感知；只在换相点自报 |
+
+step 四铁律：①**纯函数**（无 IO / 无时钟——HLC `now` 宿主供 / 无 LLM，
+守卫真值宿主回调）；②**车道核验 = 第二层拒表**（Ev.lane 须等于臂 lane）；
+③**换相臂发射即记账**（quads 由 step 自动产）；④**回放确定性**（声明序
+首臂命中，同输入同输出）。化轮律：换相入化归零、`exit.diverge` 自环 +1、
+轮尽拒续轮（`RoundBudget`）而收敛出口恒开。拒表五形 `NoArm /
+LaneMismatch / GuardBlocked / RoundBudget / UnknownState`——机器不开口，
+只报。
+
+### 7.2 方言 v1 与验证器四门
+
+五段表：`[lifecycle]`（protocol 钉版 / initial / max_open）、`[roles]`
+（四槽 lane:name）、`[vocab]`（events / effects / predicates 三闭集）、
+`[states.<id>]`（phase 必填 + spo? / entry? / hold?）、`[phase.*]` 五段
+策略 + `[[arms]]` 扁平关系形。三条挡箭：表内只许查证不许计算（守卫 =
+名引用二值谓词）；零宏零引用（重复用相位级缺省压）；缺席即语义
+（Option 不造空壳）。**B-5：model / prompt 恒不入方言**（strict 负控钉）。
+
+验证器四门（全量报不短路，issue 按（门，码，明细）排序恒稳）：
+①**着色**（初态在册 / 空表红；相位归一经 `w5.alias_table` 在适配层）；
+②**单调**（跨相位臂同环或向前；藏出臂白名单 = 藏自环 | 生·卷代形）；
+③**车道**（收相位入臂恒 human；decider 非 human 拒表红）；④**良构**
+（钉版 w5:1 / 词表成员 / 名引用格律 / SPO 谓词 ∈ predicates）。
+
+### 7.3 token 本体（B-13 / B-14）
+
+`Token ::= (block_id : HLC, lane, 相位, s, p, o)`——五律：恒正面原子 /
+恒追加（勘误 = 新补偿 token）/ **状态恒派生**（主体当前相位 = 末枚，派生
+态永不回写）/ per-subject 相位单调（藏 → 生卷代 carve-out；fold 薄校，
+step 账恒净）/ 词表两层两律。`Ev ::= {lane, event, s?, o?}`——**出处
+三分**：相位 + p 恒表供（目标态 SPO 槽）、s/o 事件供（注入优先）、
+HLC + lane 机器盖。体量界：只换相臂 ∧ 有 SPO 槽发 token。
+
+### 7.4 阴阳账（B-16 / B-17）
+
+阳流 `quads`（机行）/ 阴流 `outcomes`（宿主 RecordingDecorator 回注），
+append-only 两流**配对不合流**（阴.s = 阳_效应引用 join 键）。
+**旁门无枪机**：`record_outcome` 无机无态参数。阴 token = (HLC, 执行者
+lane, 当时相位, s=效应引用, p ∈ 注族, o={status, evidence_ref, metrics})
+——骨肉分离（evidence_ref 只携引用）、结果 = 主张非真理。基数两分：
+**相位轮恒 1:1 链式**（化@n 在机态）；**执行轮 1:N 扇形**（一阳 N 阴共
+引用，重试预算封顶）；**阴格 = group_by(阳_ref) 派生视图恒不落账**（末阴
+标终局 / 轮数 / 各轮 lane 留痕）。
+
+### 7.5 USA 承接（B-18）
+
+效应执行面可由 USA 事务承接；阴 token `o.status` 采 USA 门判四值闭集
+（Ack / Nak / Stall / Snderr）；echo / 流式不进门随缝收编；线序住 USA 缝
+（候 rdf-01）。定位一句话：**wuxing 管卷的一生，USA 管一拍的交易**——
+不是实现，同根同构收敛 + 分层互补。
+
+### 7.6 裁定台账 B-1..B-18（随设计评审卷封定；编号唯一源）
+
+| 编号 | 裁定一句 | 码面落点 |
+|---|---|---|
+| B-1 | 状态槽读 B：phase = 状态的类型标签 | `StateSpec.phase`（恒 `@w5.Phase`） |
+| B-2 | SPO v1 注释层（可选三元组，缺席即语义） | `StateSpec.spo` |
+| B-3 | 发射器同仓闭环自持（moonactor 豁免形） | 候 emit-01（拍二） |
+| B-4 | 收缝拒表律：decider 绑 agent 拒表红 | 车道门 `decider_not_human` |
+| B-5 | 方言无 model / prompt 字段 | strict 拒未知键（负控钉） |
+| B-6 | 范本机 = 卷宗评审机 | step 罐 fixture + `examples/dossier_machine` |
+| B-7 | loop / budget 只在化 | 化轮律 + `RoundBudget` escape hatch |
+| B-8 | AC 列在生 + Evolution Log | `PhasePolicies.sheng.ac` |
+| B-9 | 任务粒度角色标签 | `Role`（lane:name）+ 臂 lane |
+| B-10 | 车道门：Ev 携 lane，收臂恒 human | 车道门 + `step` `LaneMismatch` |
+| B-11 | TTL 出口形：自持薄发射器 / TOML 真源 / 缝 = 标准 .ttl / 消费归 bitbang8 | 候 rdf-01（拍三） |
+| B-12 | 两层两律：方言 strict / 协议恒容 | `sched_toml` unknown_key；w5 恒容不动 |
+| B-13 | token 事件本体律（六字段五律） | `Token` + `Ledger` fold |
+| B-14 | 事件语义槽律：Ev + 出处三分 | `Ev` + step quads 组装 |
+| B-15 | 会话媒介律：说话者轮换皆 caller、机器恒 callee | spec §六（已回灌）+ 薄壳消费面 |
+| B-16 | 阴阳账律（配对不合流 / 旁门无枪机 / 骨肉分离） | `record_outcome` + `OutcomeToken` |
+| B-17 | 阴阳基数律（相位轮 1:1 / 执行轮 1:N / 阴格派生） | `MachineState.round` + `yin_cells` |
+| B-18 | USA 承接律（status 四值闭集 / 分层互补） | `Status` 枚举；线序住 USA 缝候 rdf-01 |
+
+## 八、血统
 
 相位标取自五化（生长化收藏，五运之化），对位 RLCR 循环；化居循环中枢
 是把迭代放正中的结构化表达。思想自家沉淀，无外部线级参照（clean-room）。

@@ -1,0 +1,27 @@
+// Generated file, DON'T EDIT IT
+package "thy1016/wuxing/sched_run"
+
+import {
+  "moonbitlang/core/debug",
+  "thy1016/wuxing/sched",
+}
+
+// Values
+pub fn run(@sched.MachineSpec, @sched.MachineState, Array[(@sched.Ev, @sched.Hlc)], (String) -> Bool) -> RunOutcome
+
+pub fn run_toml(String, Array[(@sched.Ev, @sched.Hlc)], (String) -> Bool) -> Result[RunOutcome, Array[@sched.SpecIssue]]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct RunOutcome {
+  trace : Array[String]
+  final_state : @sched.MachineState
+  ledger : @sched.Ledger
+  rejects : Array[String]
+}
+
+// Type aliases
+
+// Traits

@@ -67,3 +67,17 @@
   全历落账对拍 / 新卷代新主体〔s 注入〕/ 薄校正负控 + carve-out / 旁门
   不扰阳折 + 良构拒因 / 两流不合流 / 阴格扇形换 lane / 视图两折恒等），
   全仓 38 罐四后端绿。
+- **拍一封段（wrap-01 役）**：薄壳 `sched_run`（run / run_toml——load →
+  step 逐拍 → 阳流入账一次调用；拒不中断逐拍记录；RunOutcome 全等可断
+  言 = 回放守恒直传；**零新权**：无 IO / 无时钟 / 无 LLM，阴流不越权代
+  回注）+ 范本示例 `examples/dossier_machine`（化@5 时序例全链：TOML 过
+  门 → 薄壳走拍〔含轮尽拒 / 人判 / 机钉 / 藏自环 / 卷代回生〕→ 效应
+  执行面回注〔RecordingDecorator 模拟：Nak×2 重试扇形 → Ack 终局换
+  machine lane〕→ 派生视图〔subject_phase 末枚 / 单调薄校 / 阴格 执行者
+  链 agent→agent→machine〕）。**文档封段**：spec v0.2→v0.3 增 §七 调度器
+  机面——**B-1..B-18 十八裁入册**（四权分置 / 方言 v1 与四门 / token
+  本体 / 阴阳账 / USA 承接 / 裁定台账含码面落点；原血统章顺移 §八）；
+  const v0.3→v0.4 增 **R-8 机不自发起 · LLM 不进机芯**（枪机恒在库、
+  LLM 两坐皆在 step 外、step 恒纯——回放确定性 = 卷账可信的根）。罐 +4
+  （薄壳批量走拍 / 拒不中断 / 一站 Err / RunOutcome 全等），全仓 42 罐
+  四后端绿。
