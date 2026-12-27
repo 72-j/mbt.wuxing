@@ -32,3 +32,10 @@ keywords = [
 description = "wuxing - the w5 five-phase markup protocol for MoonBit: process-as-data block prefixes (sheng/zhang/hua/shou/cang for propose/grow/review/decide/archive), phase scanning with inheritance, and a seal gate for document lifecycle validation."
 
 readme = "README.md"
+
+// 首笔第三方 import（lex-01 役）：toml 只进 sched_toml 适配层——方言核
+// sched 与协议核 w5 恒零第三方依赖（R-5 纪律；六边形：核立类型，adapter
+// 住解析）。钉 0.5.0 = 家族标准（moonspace / bitbang 现役同版）。
+import {
+  "moonbit-community/toml@0.5.0",
+}

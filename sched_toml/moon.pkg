@@ -1,0 +1,11 @@
+// sched_toml:方言 TOML 适配层(拍一·一 lex-01 役落)——TOML 真源 →
+// @sched.MachineSpec。B-12 两层两律的方言层:strict 拒未知键(表层错
+// 早红早便宜;协议层 w5 文卷恒容不拒,R-4 不串门);相位值四族别名经
+// @w5.alias_table 归一(复用协议核数据面,不重写);车道值域闭集拒表
+// (tool:*/llm:* strict 拒收,spec §六)。全量报不短路——Err = issue
+// 清单(空 = 过门)。本包是唯一引第三方面(toml);内核们零依赖。
+import {
+  "moonbit-community/toml",
+  "thy1016/wuxing/sched",
+  "thy1016/wuxing/w5",
+}

@@ -1,0 +1,19 @@
+// Generated file, DON'T EDIT IT
+package "thy1016/wuxing/sched_toml"
+
+import {
+  "thy1016/wuxing/sched",
+}
+
+// Values
+pub fn load(String) -> Result[@sched.MachineSpec, Array[@sched.SpecIssue]]
+
+pub fn parse_spec(String) -> Result[@sched.MachineSpec, Array[@sched.SpecIssue]]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

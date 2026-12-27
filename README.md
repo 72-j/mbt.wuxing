@@ -32,6 +32,8 @@ CJK 单字为正典，数字为 ASCII 场正典；字母与全拼是兼容面（
 | 包 | 职责 | 入口 | 依赖 |
 |---|---|---|---|
 | `w5/` | 协议机面：相位词表与别名归一、块标解析（继承律）、封卷门 | `@w5.parse_mark` / `@w5.scan` / `@w5.check` | 无（纯核） |
+| `sched/` | 调度器方言核：`MachineSpec` 类型系 + 验证器四门（着色 / 单调 / 车道 / 良构）——全量报不短路，issue 序恒稳 | `@sched.validate` | `w5`（家法；零第三方） |
+| `sched_toml/` | 方言 TOML 适配：strict 拒未知键 + 车道闭集拒表 + 四族别名归一（经 `w5.alias_table`）→ `MachineSpec` | `@sched_toml.load` | `toml@0.5.0`（唯一第三方面）+ `sched` + `w5` |
 | `examples/consumer_demo/` | 消费示范：宿主切块喂核、读 Report——四例盖全判读面 | `moon run examples/consumer_demo --target native` | 无（模内 `w5`） |
 
 ## 安装
@@ -100,7 +102,9 @@ moon test --target wasm-gc              # 其余后端同形（wasm / js）
   w5:2——[spec.md](spec.md) §3.7 为裁定 / 候补台账。
 - **编辑器落点**：相位升格为块 attr 供着色 / 大纲过滤；导出面把收 / 藏映射为
   ledger 钉（moonlineage 为首个消费方）。
-- **调度器**：多卷在途 / 藏钉单次有效 / 藏而生回灌——gen 生成，候开役。
+- **调度器**：拍一 lex-01 已落——方言核（`sched` 类型系 + 验证器四门）
+  与 TOML 适配（`sched_toml` strict 层），v1 字段全表见设计评审卷；step /
+  ledger / wrap 候令（step-01 → ledger-01 → wrap-01），emit / rdf 居拍二拍三。
 
 机制契约详见 [spec.md](spec.md)，红线见 [const.md](const.md)。
 

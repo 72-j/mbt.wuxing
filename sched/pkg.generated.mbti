@@ -1,0 +1,132 @@
+// Generated file, DON'T EDIT IT
+package "thy1016/wuxing/sched"
+
+import {
+  "moonbitlang/core/debug",
+  "thy1016/wuxing/w5",
+}
+
+// Values
+pub fn validate(MachineSpec) -> Array[SpecIssue]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct ArmSpec {
+  from : String
+  to : String
+  event : String
+  lane : Lane
+  guard_name : String?
+  action : String
+  effects : Array[String]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CangPolicy {
+  pin_protocol : String
+  archive : Array[String]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Gate {
+  WellFormed
+  Coloring
+  Monotone
+  LaneGate
+}
+pub fn Gate::ordinal(Self) -> Int32
+
+#derive(Eq, @debug.Debug)
+pub(all) struct HuaPolicy {
+  max_rounds : Int32
+  exit_converge : String
+  exit_diverge : String
+  budget_tokens : Int32
+  budget_wall_ms : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Lane {
+  Agent
+  Human
+  Machine
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MachineSpec {
+  protocol : String
+  initial : String
+  max_open : Int32
+  roles : Roles
+  vocab : Vocab
+  states : Map[String, StateSpec]
+  phases : PhasePolicies
+  arms : Array[ArmSpec]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PhasePolicies {
+  sheng : ShengPolicy?
+  zhang : ZhangPolicy?
+  hua : HuaPolicy?
+  shou : ShouPolicy?
+  cang : CangPolicy?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Role {
+  lane : Lane
+  name : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Roles {
+  proposer : Role
+  reviewer : Role
+  decider : Role
+  archiver : Role
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ShengPolicy {
+  ac : Array[String]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ShouPolicy {
+  checkpoint : String
+  lexicon : Array[String]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SpecIssue {
+  gate : Gate
+  code : String
+  detail : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct StateSpec {
+  phase : @w5.Phase
+  spo : Array[String]?
+  entry : String?
+  hold : String?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Vocab {
+  events : Array[String]
+  effects : Array[String]
+  predicates : Array[String]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ZhangPolicy {
+  milestone : String
+}
+
+// Type aliases
+
+// Traits
