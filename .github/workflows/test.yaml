@@ -1,0 +1,88 @@
+# 独立仓 CI（体例承 mbt.nat / mbt.jsonld 同名 workflow）：
+#   · static（仅 Linux，只跑一次）：check --deny-warn 四后端 + .mbti 漂移门。
+#   · test（3 OS 矩阵）：test --deny-warn 四后端逐档（纯核零依赖，
+#     无 fs/网络面——四档全跑，无平台豁免）。
+#   · 工具链安装集中到 .github/actions/setup-moon；门纪律：每门一步、
+#     不串命令、禁 continue-on-error / || true。
+name: Test
+
+on:
+  # 触发面收紧(承 jsonld fbe236f 先例):push 限 branches——tag 推送
+  # 天然不匹配即不触发,根除「旧 tag 重推再 CI 撞新链」假红类;手跑备用
+  # workflow_dispatch。
+  push:
+    branches:
+      - "**"
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static:
+    name: Static gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Setup Moon
+        uses: ./.github/actions/setup-moon
+
+      - name: 静态门 · check --deny-warn（native）
+        run: moon check --deny-warn
+
+      - name: 静态门 · check --deny-warn（wasm-gc）
+        run: moon check --deny-warn --target wasm-gc
+
+      - name: 静态门 · check --deny-warn（wasm）
+        run: moon check --deny-warn --target wasm
+
+      - name: 静态门 · check --deny-warn（js）
+        run: moon check --deny-warn --target js
+
+      - name: 门·.mbti 漂移
+        run: |
+          moon info
+          drift="$(git status --porcelain -- '*.mbti')"
+          if [ -n "$drift" ]; then
+            echo "::error::.mbti 与源码漂移——本地跑 moon info，把 .mbti 与产生它的改动同笔提交："
+            echo "$drift"
+            exit 1
+          fi
+
+  test:
+    name: Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Setup Moon
+        uses: ./.github/actions/setup-moon
+
+      - name: 测试 · native
+        run: moon test --deny-warn --target native
+
+      - name: 测试 · wasm-gc
+        run: moon test --deny-warn --target wasm-gc
+
+      - name: 测试 · wasm
+        run: moon test --deny-warn --target wasm
+
+      - name: 测试 · js
+        run: moon test --deny-warn --target js

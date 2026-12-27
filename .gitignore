@@ -1,0 +1,7 @@
+_build/
+.mooncakes/
+.mingspace/
+ctx.md
+todo.md
+*.log
+.DS_Store

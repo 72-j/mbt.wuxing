@@ -1,0 +1,14 @@
+# ===== 行尾归一（mooncmd / moonxml 同款）=====
+# 判据是字节：守恒罐的相位标夹具含 CJK 与全角冒号，Windows runner 缺省
+# core.autocrlf=true 会把文本件转 CRLF——判据面一律 LF 检出，跨 OS 同形。
+* text=auto eol=lf
+
+*.mbt text eol=lf
+*.mbti text eol=lf
+*.toml text eol=lf
+*.md text eol=lf
+*.mod text eol=lf
+*.pkg text eol=lf
+*.sh text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf

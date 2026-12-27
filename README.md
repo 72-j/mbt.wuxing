@@ -1,0 +1,103 @@
+# wuxing
+
+`thy1016/wuxing` 是 **w5 五化标记协议**的 MoonBit 机面实现：以纯文本块前缀
+把流程相位编码进工件本体——**过程即数据**，工件自身就是账本。不引 schema、
+JSON 或 frontmatter，任何编辑器可读。
+
+> wuxing · the w5 five-phase document lifecycle protocol
+> (Propose → Grow → Review → Decide → Archive)
+
+> **状态**：协议 w5:1 为**草案**（评审两轮修毕，受理待落笔）；本仓 0.0.1
+> 未上册。
+
+## 定位与血统
+
+五个相位标取自五化（生长化收藏），对位 RLCR 循环：生 = 提案萌发，长 = 展开
+过程，化 = 评审循环（居中枢，可多轮），收 = 人的决断（**人唯笔**），藏 = 归档
+封固。思想自家沉淀（clean-room）。
+
+| 相位标 | 数字 | 字母 | 全拼 | 相位 | 本义 | 谁写 |
+|---|---|---|---|---|---|---|
+| 生 | 1 | P / p | sheng | Sheng | 提案萌发 | AI 为主 |
+| 长 | 2 | M / m | zhang（chang 兼容） | Zhang | 展开过程；`@n` = 里程碑 | AI 为主 |
+| 化 | 3 | R / r | hua | Hua | 评审循环；`@n` = 轮次 | AI ↔ 人往复 |
+| 收 | 4 | H / h | shou | Shou | 受理 / 不收 | **人唯笔** |
+| 藏 | 5 | A / a | cang | Cang | 归档钉 + 卷封 | 机器为主 |
+
+CJK 单字为正典，数字为 ASCII 场正典；字母与全拼是兼容面（大小写不敏感），
+不是推荐面。
+
+## 包结构
+
+| 包 | 职责 | 入口 | 依赖 |
+|---|---|---|---|
+| `w5/` | 协议机面：相位词表与别名归一、块标解析（继承律）、封卷门 | `@w5.parse_mark` / `@w5.scan` / `@w5.check` | 无（纯核） |
+
+## 安装
+
+未上册，候发版。届时 `moon add thy1016/wuxing`；现可源码依赖。
+
+## 快速上手
+
+每个块：`相位标 [@刻度] 分隔 内容`。无标块继承最近显式相位。
+
+```moonbit
+let blocks = [
+  "生 本卷目标",
+  "长@1 铺层",
+  "R@1 评审",
+  "化@2 二轮",
+  "收 受理",
+  "藏 w5:1 · doc:d1",
+]
+let report = @w5.check(blocks)
+assert_true(report.qualified()) // 已封 ∧ 零违例
+```
+
+封卷合格的判据一句话：**末卷代已封（藏块在场）∧ 全卷零违例**。违例四形：
+相位逆行、藏前无收、藏后追加非藏块、收块判词越出二值。
+
+## API 总览
+
+| 名 | 形 | 义 |
+|---|---|---|
+| `Phase` | 枚举 | 五相位；`ordinal` = 恒序轴 1..5，`cjk` = 正典单字名 |
+| `alias_table` | 数据表 | 相位标别名 → 正典相位（行序 = 最长匹配序） |
+| `parse_mark` | `String -> Mark?` | 单块显式相位标解析；无匹配 = `None`，永不报错 |
+| `scan` | `Array[String] -> Array[Mark]` | 块序列扫描（继承律） |
+| `check` | `Array[String] -> Report` | 封卷门：标注 + 违例清单 + 封卷读数 |
+| `Report` | 只读视图 | `is_sealed` / `violations` / `cang_blocks` / `volumes` / `qualified()` |
+| `Violation` | 枚举 | `Backward` / `SealWithoutShou` / `AfterSeal` / `VerdictUnknown` |
+| `Verdict` | 枚举 | `Accept` / `Abandon` / `Unknown` |
+
+## 设计边界
+
+- **块切分归宿主**：编辑器块、段落或行由宿主决定；本仓只吃块文本序列。
+- **门只报违例不拦写**：拒收处置（标记 / 撤销 / 忽略）归宿主。
+- **解析恒全**：未知前缀 = 无相内容，永不报错（演进键）。
+- **收的人唯笔在文本层不可验**：协议无作者位，机检须宿主供作者信号；
+  本仓不代判作者。
+- **纯核零依赖**：不引 async、正则或第三方包；时间不入核。
+
+## 测试门
+
+```
+moon check --deny-warn && moon test     # 缺省后端（native）
+moon test --target wasm-gc              # 其余后端同形（wasm / js）
+```
+
+四后端 4×9 全绿（2026-12-27 立仓实测）。九罐即守恒律：归一 / 文法 /
+继承 / 封卷门（三罐）/ 全性 / 已知误标面钉。
+
+## 演进位
+
+- **协议收封**：w5:1 草案待受理落笔后藏封；待裁六问见 [spec.md](spec.md) §3.7。
+- **编辑器落点**：相位升格为块 attr 供着色 / 大纲过滤；导出面把收 / 藏映射为
+  ledger 钉（moonlineage 为首个消费方）。
+- **调度器**：多卷在途 / 藏钉单次有效 / 藏而生回灌——gen 生成，候开役。
+
+机制契约详见 [spec.md](spec.md)，红线见 [const.md](const.md)。
+
+## 许可证
+
+MulanPSL-2.0

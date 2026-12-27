@@ -1,0 +1,65 @@
+// Generated file, DON'T EDIT IT
+package "thy1016/wuxing/w5"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub let alias_table : Array[(String, Phase)]
+
+pub fn check(Array[String]) -> Report
+
+pub fn parse_mark(String) -> Mark?
+
+pub fn scan(Array[String]) -> Array[Mark]
+
+// Errors
+
+// Types and methods
+pub struct Mark {
+  phase : Phase?
+  tick : Int32?
+  explicit : Bool
+  content : String
+  verdict : Verdict?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Phase {
+  Sheng
+  Zhang
+  Hua
+  Shou
+  Cang
+}
+pub fn Phase::cjk(Self) -> String
+pub fn Phase::ordinal(Self) -> Int32
+
+pub struct Report {
+  marks : Array[Mark]
+  violations : Array[Violation]
+  is_sealed : Bool
+  cang_blocks : Int32
+  volumes : Int32
+}
+pub fn Report::qualified(Self) -> Bool
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Verdict {
+  Accept
+  Abandon
+  Unknown
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Violation {
+  Backward(at~ : Int32, from~ : Phase, to~ : Phase)
+  SealWithoutShou(at~ : Int32)
+  AfterSeal(at~ : Int32, phase~ : Phase)
+  VerdictUnknown(at~ : Int32)
+}
+
+// Type aliases
+
+// Traits
