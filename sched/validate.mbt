@@ -122,7 +122,7 @@ fn gate_wellformed(spec : MachineSpec, issues : Array[SpecIssue]) -> Unit {
   for id in sorted_keys(spec.states) { // 键序恒稳——报告确定性
     let state = spec.states.get(id).unwrap()
     match state.spo {
-      Some(spo) =>
+      Some(spo) => {
         if spo.length() != 3 {
           issues.push({
             gate: WellFormed,
@@ -130,6 +130,15 @@ fn gate_wellformed(spec : MachineSpec, issues : Array[SpecIssue]) -> Unit {
             detail: "states.\{id}.spo 槽数 \{spo.length()}——SPO 注释层恰三槽（s/p/o）",
           })
         }
+        // 机面 p 词表 strict（B-13 五律⑤：token 谓词必须 ∈ vocab.predicates）
+        if spo.length() == 3 && !spec.vocab.predicates.contains(spo[1]) {
+          issues.push({
+            gate: WellFormed,
+            code: "spo_p_not_in_vocab",
+            detail: "states.\{id}.spo 谓词 \"\{spo[1]}\"——不在 vocab.predicates（换相臂记账的 p 恒表供，词表两层两律）",
+          })
+        }
+      }
       None => ()
     }
     check_callback_name(issues, "states.\{id}.entry", state.entry)

@@ -7,6 +7,8 @@ import {
 }
 
 // Values
+pub fn step(MachineSpec, MachineState, Ev, Hlc, (String) -> Bool) -> StepResult
+
 pub fn validate(MachineSpec) -> Array[SpecIssue]
 
 // Errors
@@ -30,6 +32,14 @@ pub(all) struct CangPolicy {
 }
 
 #derive(Eq, @debug.Debug)
+pub(all) struct Ev {
+  lane : Lane
+  event : String
+  s : String?
+  o : String?
+}
+
+#derive(Eq, @debug.Debug)
 pub(all) enum Gate {
   WellFormed
   Coloring
@@ -37,6 +47,13 @@ pub(all) enum Gate {
   LaneGate
 }
 pub fn Gate::ordinal(Self) -> Int32
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Hlc {
+  ms : Int32
+  counter : Int32
+  actor : String
+}
 
 #derive(Eq, @debug.Debug)
 pub(all) struct HuaPolicy {
@@ -67,12 +84,27 @@ pub(all) struct MachineSpec {
 }
 
 #derive(Eq, @debug.Debug)
+pub(all) struct MachineState {
+  state : String
+  round : Int32
+}
+
+#derive(Eq, @debug.Debug)
 pub(all) struct PhasePolicies {
   sheng : ShengPolicy?
   zhang : ZhangPolicy?
   hua : HuaPolicy?
   shou : ShouPolicy?
   cang : CangPolicy?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Reject {
+  NoArm(state~ : String, event~ : String)
+  LaneMismatch(expected~ : Lane, got~ : Lane)
+  GuardBlocked(guard_name~ : String)
+  RoundBudget(max_rounds~ : Int32)
+  UnknownState(state~ : String)
 }
 
 #derive(Eq, @debug.Debug)
@@ -113,6 +145,29 @@ pub(all) struct StateSpec {
   spo : Array[String]?
   entry : String?
   hold : String?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct StepOk {
+  arm_index : Int32
+  next : MachineState
+  quads : Array[Token]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum StepResult {
+  Stepped(StepOk)
+  Rejected(Reject)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Token {
+  block_id : Hlc
+  lane : Lane
+  phase : @w5.Phase
+  s : String
+  p : String
+  o : String
 }
 
 #derive(Eq, @debug.Debug)

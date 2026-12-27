@@ -39,3 +39,15 @@
   issue 按（门，码，明细）排序恒稳；moon.mod 首笔第三方 import
   （`toml@0.5.0`，只进适配层——`w5` / `sched` 内核零第三方）；15 罐（黄金
   正控 = 化@6 v1 字段全表落回归资产 + 四门负控逐条）。
+- **机芯 `step`（step-01 役）**：换相枪机四铁律落码——①纯函数（无 IO /
+  无时钟〔HLC `now` 宿主供〕/ 无 LLM，守卫真值宿主纯回调）；②车道核验 =
+  第二层拒表（`Ev.lane` 须等于臂 lane，`LaneMismatch`）；③换相臂发射即
+  记账——quads 自动产，token 出处三分（相位 + p 恒表供〔目标态 SPO 槽〕/
+  s·o 事件供〔注入优先〕/ HLC + lane 机器盖）；④回放确定性（声明序首臂
+  命中，同输入同输出）。化轮律（B-17）：换相入化归零、`exit.diverge`
+  自环 +1、轮尽拒续轮而收敛出口恒开（`RoundBudget` escape hatch）。良构
+  门增腿：SPO 谓词须 ∈ `vocab.predicates`（B-14 增腿 / B-13 五律⑤）。
+  拒表五形 `NoArm / LaneMismatch / GuardBlocked / RoundBudget /
+  UnknownState`——机器不开口，只报。罐 +7（卷宗评审机 fixture 八臂全历：
+  时序全历 / 车道 / 查表 / 守卫 / 轮预算 / token 三分组装 / 回放守恒），
+  全仓 31 罐四后端绿。

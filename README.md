@@ -32,7 +32,7 @@ CJK 单字为正典，数字为 ASCII 场正典；字母与全拼是兼容面（
 | 包 | 职责 | 入口 | 依赖 |
 |---|---|---|---|
 | `w5/` | 协议机面：相位词表与别名归一、块标解析（继承律）、封卷门 | `@w5.parse_mark` / `@w5.scan` / `@w5.check` | 无（纯核） |
-| `sched/` | 调度器方言核：`MachineSpec` 类型系 + 验证器四门（着色 / 单调 / 车道 / 良构）——全量报不短路，issue 序恒稳 | `@sched.validate` | `w5`（家法；零第三方） |
+| `sched/` | 调度器方言核：`MachineSpec` 类型系 + 验证器四门（着色 / 单调 / 车道 / 良构）+ 机芯 `step`（换相枪机：查表 / 车道核验 / 化轮 / 换相记账 quads） | `@sched.validate` / `@sched.step` | `w5`（家法；零第三方） |
 | `sched_toml/` | 方言 TOML 适配：strict 拒未知键 + 车道闭集拒表 + 四族别名归一（经 `w5.alias_table`）→ `MachineSpec` | `@sched_toml.load` | `toml@0.5.0`（唯一第三方面）+ `sched` + `w5` |
 | `examples/consumer_demo/` | 消费示范：宿主切块喂核、读 Report——四例盖全判读面 | `moon run examples/consumer_demo --target native` | 无（模内 `w5`） |
 
@@ -76,6 +76,12 @@ assert_true(report.qualified()) // 已封 ∧ 零违例
 | `Report` | 只读视图 | `is_sealed` / `violations` / `cang_blocks` / `volumes` / `qualified()` |
 | `Violation` | 枚举 | `Backward` / `SealWithoutShou` / `AfterSeal` / `VerdictUnknown` |
 | `Verdict` | 枚举 | `Accept` / `Abandon` / `Unknown` |
+| `@sched.validate` | `MachineSpec -> Array[SpecIssue]` | 方言验证器四门：良构 / 着色 / 单调 / 车道——全量报不短路，issue 序恒稳 |
+| `@sched.step` | `(MachineSpec, MachineState, Ev, Hlc, 守卫回调) -> StepResult` | 机芯（纯函数）：查表选臂 + 车道核验（第二层拒表）+ 化轮推进（预算门）+ 换相臂发射 quads |
+| `@sched_toml.load` | `String -> Result[MachineSpec, Array[SpecIssue]]` | 一站门：strict 解析（拒未知键 / 车道闭集 / 四族归一）+ 四门 |
+| `Ev` | 结构 | `{lane, event, s?, o?}`——车道报扳机；s/o 数据面注入 |
+| `Token` | 结构 | `{block_id: Hlc, lane, phase, s, p, o}`——迁族 token（恒追加账） |
+| `StepResult` | 枚举 | `Stepped{arm_index, next, quads}` / `Rejected{NoArm·LaneMismatch·GuardBlocked·RoundBudget·UnknownState}` |
 
 ## 设计边界
 
