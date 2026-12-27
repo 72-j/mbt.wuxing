@@ -32,6 +32,7 @@ CJK 单字为正典，数字为 ASCII 场正典；字母与全拼是兼容面（
 | 包 | 职责 | 入口 | 依赖 |
 |---|---|---|---|
 | `w5/` | 协议机面：相位词表与别名归一、块标解析（继承律）、封卷门 | `@w5.parse_mark` / `@w5.scan` / `@w5.check` | 无（纯核） |
+| `examples/consumer_demo/` | 消费示范：宿主切块喂核、读 Report——四例盖全判读面 | `moon run examples/consumer_demo --target native` | 无（模内 `w5`） |
 
 ## 安装
 
@@ -56,6 +57,10 @@ assert_true(report.qualified()) // 已封 ∧ 零违例
 
 封卷合格的判据一句话：**末卷代已封（藏块在场）∧ 全卷零违例**。违例四形：
 相位逆行、藏前无收、藏后追加非藏块、收块判词越出二值。
+
+可跑示例：`moon run examples/consumer_demo --target native`——四例盖
+全判读面（封而合格 / 封而违例 / 未封而违例 / 未封而合法〔收弃回生、
+多卷在途〕）。
 
 ## API 总览
 

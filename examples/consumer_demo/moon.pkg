@@ -1,0 +1,9 @@
+// consumer_demo:w5 消费示范(宿主视角——切块喂核、读 Report)。
+// 四例盖全判读面:封而合格 / 封而违例(逆序) / 未封而违例(判词不明)
+// / 未封而合法(收弃回生·多卷在途)。纯内存零 IO,四后端可 check。
+// 跑法:cd wuxing && moon run examples/consumer_demo --target native。
+import {
+  "thy1016/wuxing/w5",
+}
+
+pkgtype(kind: "executable")
