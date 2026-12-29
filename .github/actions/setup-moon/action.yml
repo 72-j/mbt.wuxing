@@ -1,19 +1,32 @@
 name: Setup MoonBit
 description: >-
-  按 OS 装 MoonBit 工具链、加 PATH、核身版本、刷新依赖索引。static /
-  test 两个作业共用（形承 mbt.nat / mbt.cmd 同名 action；known_good 为
-  本仓最近一次全门实测所用工具链，偏差只警告不阻塞）。
+  按 OS 装 MoonBit 工具链（钉版）、加 PATH、核身版本、刷新依赖索引。
+  static / test 两个作业共用（形承 mbt.nat / mbt.cmd 同名 action）。
+
+  2026-12-29 ci 修正：latest 通道 → 钉版。动机：master 首跑同 commit
+  先绿（main）后红——工具链走 latest 即时间性非确定（官方发新版可携新
+  告警，直撞 --deny-warn）；下载零重试放大 runner 网面 flake。修法：
+  MOONBIT_INSTALL_VERSION 钉已知良好版（两安装器同参，三 OS 一机制）
+  + 安装脚本先落盘带重试再执行 + 绊线从严（钉版下偏差即红——偏 = 钉
+  失效，非「前行常态」）。
 
 runs:
   using: composite
   steps:
+    - name: 钉版（后续步骤共读）
+      shell: bash
+      run: |
+        echo "MOONBIT_INSTALL_VERSION=0.1.20261218" >> "$GITHUB_ENV"
+
     - name: Install toolchain (Linux)
       if: runner.os == 'Linux'
       shell: bash
       run: |
         sudo apt-get update
         sudo apt-get install -y gcc
-        curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+        curl -fsSL --retry 4 --retry-delay 3 --retry-all-errors \
+          https://cli.moonbitlang.com/install/unix.sh -o "$RUNNER_TEMP/moon-install.sh"
+        bash "$RUNNER_TEMP/moon-install.sh"
         echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
 
     - name: Install toolchain (macOS)
@@ -22,14 +35,26 @@ runs:
       run: |
         export HOMEBREW_NO_REQUIRE_TAP_TRUST=1
         brew install gcc
-        curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+        curl -fsSL --retry 4 --retry-delay 3 --retry-all-errors \
+          https://cli.moonbitlang.com/install/unix.sh -o "$RUNNER_TEMP/moon-install.sh"
+        bash "$RUNNER_TEMP/moon-install.sh"
         echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
 
     - name: Install toolchain (Windows)
       if: runner.os == 'Windows'
       shell: pwsh
       run: |
-        powershell -ExecutionPolicy Bypass -Command "irm https://cli.moonbitlang.com/install/powershell.ps1 | iex"
+        $dst = Join-Path $env:RUNNER_TEMP 'moon-install.ps1'
+        $ok = $false
+        foreach ($i in 1..4) {
+          try {
+            Invoke-WebRequest -Uri 'https://cli.moonbitlang.com/install/powershell.ps1' `
+              -OutFile $dst -UseBasicParsing
+            $ok = $true; break
+          } catch { Start-Sleep -Seconds 3 }
+        }
+        if (-not $ok) { throw 'moonbit 安装脚本下载失败（重试 4 次尽）' }
+        powershell -ExecutionPolicy Bypass -File "$dst"
         "$env:USERPROFILE\.moon\bin" | Out-File -FilePath $env:GITHUB_PATH -Append
 
     - name: MinGW (Windows)
@@ -46,20 +71,13 @@ runs:
       run: |
         moon --version
         moon version --all
-        # 本仓已知良好工具链（2026-12-27 立仓所录：四后端 4×9 全绿、
-        # check 零警、fmt no-op）。
-        known_good="0.1.20261218"
+        # 钉版哨（从严）：装出来的版本 ≠ 钉版 = 钉失效（安装器不认参 /
+        # 渠道异常），CI 即红——钉版下不存在「例常前行」。
+        pinned="$MOONBIT_INSTALL_VERSION"
         installed="$(moon --version | head -n 1 | awk '{print $2}')"
-        # 绊线语义(mbt.cmd 先例):latest 通道本随官方前行,runner 装新版是
-        # 常态而非漂移——仅「旧于已知良好」= 链回退才报警;前行走 notice。
-        if [ "$installed" = "$known_good" ]; then
-          echo "MoonBit = 已知良好 $known_good ✓"
-        else
-          oldest="$(printf '%s\n%s\n' "$installed" "$known_good" | sort -V | head -n 1)"
-          if [ "$oldest" = "$installed" ]; then
-            echo "::warning::MoonBit $installed 旧于已知良好 $known_good——链回退报警:先本地复跑 check/test 再按需更新本 action"
-          else
-            echo "::notice::MoonBit $installed 已越过已知良好 $known_good——例常 latest 前行;族面按需复验后更新本值"
-          fi
+        if [ "$installed" != "$pinned" ]; then
+          echo "::error::MoonBit $installed ≠ 钉版 $pinned——钉失效；先核安装器参接口，再按需同笔升钉（本仓门以钉版为准）"
+          exit 1
         fi
+        echo "MoonBit = 钉版 $pinned ✓"
         moon update
