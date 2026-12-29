@@ -35,6 +35,7 @@ CJK 单字为正典，数字为 ASCII 场正典；字母与全拼是兼容面（
 | `sched/` | 调度器方言核：`MachineSpec` 类型系 + 验证器四门（着色 / 单调 / 车道 / 良构）+ 机芯 `step`（换相枪机）+ 账 `Ledger`（阴阳两流 append-only + 派生视图） | `@sched.validate` / `@sched.step` / `@sched.Ledger` | `w5`（家法；零第三方） |
 | `sched_toml/` | 方言 TOML 适配：strict 拒未知键 + 车道闭集拒表 + 四族别名归一（经 `w5.alias_table`）→ `MachineSpec` | `@sched_toml.load` | `toml@0.5.0`（唯一第三方面）+ `sched` + `w5` |
 | `sched_run/` | 薄壳：load → step 逐拍 → 阳流入账 一次调用（选配统一消费面，零新权） | `@sched_run.run_toml` | `sched` + `sched_toml` |
+| `sched_gen/` | 发射器（表→码之「化」，B-3 同仓闭环）：`emit_toml` 规范发射 / `canonicalize` String→String / `emit_code` gen+stubs 两面 | `@sched_gen.emit_toml` / `@sched_gen.emit_code` | `sched` + `sched_toml` + `w5` |
 | `examples/consumer_demo/` | 消费示范：宿主切块喂核、读 Report——四例盖全判读面 | `moon run examples/consumer_demo --target native` | 无（模内 `w5`） |
 | `examples/dossier_machine/` | 范本机全链：TOML 过门 → 薄壳走拍 → 效应回注（RecordingDecorator 模拟）→ 派生视图 | `moon run examples/dossier_machine --target native` | 模内 `sched` 家族 |
 
@@ -104,7 +105,7 @@ moon check --deny-warn && moon test     # 缺省后端（native）
 moon test --target wasm-gc              # 其余后端同形（wasm / js）
 ```
 
-四后端全绿（2026-12-27 实测：立仓 4×9 → 拍一封段 42 罐）。罐即守恒律：
+四后端全绿（2026-12-27 实测：立仓 4×9 → 拍一封段 42 罐 → 拍二 48 罐）。罐即守恒律：
 w5 九罐（归一 / 文法 / 继承 / 封卷门×3 / 全性 / 误标面钉）+ 调度器罐
 （四门正负控 / strict / token 三分组装 / 回放 / 阴阳账 / 阴格 / 薄壳）。
 
@@ -116,8 +117,9 @@ w5 九罐（归一 / 文法 / 继承 / 封卷门×3 / 全性 / 误标面钉）+ 
   ledger 钉（moonlineage 为首个消费方）。
 - **调度器**：**拍一封段**（lex / step / ledger / wrap 四役毕，2026-12-27）
   ——方言核 + 机芯 + 阴阳账 + 薄壳 + 范本示例全链；B-1..B-18 入册见
-  [spec.md](spec.md) §7.6。拍二 emit-01（发射器 + 黄金门）、拍三 rdf-01
-  （TTL 投影 + USA 缝收编）候令。
+  [spec.md](spec.md) §7.6。拍二 emit-01 已落（发射器三面：canonical 规范
+  TOML / canonicalize 一站 / emit_code 表→码 gen+stubs 两面——黄金门三钉
+  结构同构·字节钉·幂等）。拍三 rdf-01（TTL 投影 + USA 缝收编）候令。
 
 机制契约详见 [spec.md](spec.md)，红线见 [const.md](const.md)。
 

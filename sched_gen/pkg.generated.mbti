@@ -1,0 +1,27 @@
+// Generated file, DON'T EDIT IT
+package "thy1016/wuxing/sched_gen"
+
+import {
+  "moonbitlang/core/debug",
+  "thy1016/wuxing/sched",
+}
+
+// Values
+pub fn canonicalize(String) -> Result[String, Array[@sched.SpecIssue]]
+
+pub fn emit_code(@sched.MachineSpec, String) -> EmitCode
+
+pub fn emit_toml(@sched.MachineSpec) -> String
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct EmitCode {
+  gen : String
+  stubs : String
+}
+
+// Type aliases
+
+// Traits

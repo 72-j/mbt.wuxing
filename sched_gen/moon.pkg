@@ -1,0 +1,13 @@
+// sched_gen:发射器(拍二 emit-01 役;B-3 同仓闭环自持——发射器+表+产物
+// 同仓,迁则拆散不动)。三面:emit_toml(MachineSpec→规范 TOML——
+// machine-emitted 落盘口,canonical 字节恒稳)/canonicalize(String→String
+// 一站规范形:parse→emit)/emit_code(表→码之「化」:MachineSpec→MoonBit
+// 源两文——gen 面 typed 镜像〔编译期即第二道静态门〕+ stubs 面用户填充
+// 点〔独立文件再生不覆写,gen 宪法 3 两界物理分离〕)。黄金门三钉在罐面:
+// 结构同构〔宪法 1〕/ canonical 字节对拍 / 幂等。发射器无状态:只读
+// spec 写文本;判据仍在 load(本包只管形不管律)。
+import {
+  "thy1016/wuxing/sched",
+  "thy1016/wuxing/sched_toml",
+  "thy1016/wuxing/w5",
+}
