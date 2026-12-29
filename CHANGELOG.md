@@ -81,3 +81,32 @@
   LLM 两坐皆在 step 外、step 恒纯——回放确定性 = 卷账可信的根）。罐 +4
   （薄壳批量走拍 / 拒不中断 / 一站 Err / RunOutcome 全等），全仓 42 罐
   四后端绿。
+- **发射器 `sched_gen`（emit-01 役，拍二）**：表→码之「化」三面——
+  `emit_toml`（MachineSpec → 规范 TOML：段序固定 / 状态键**真字典序**
+  〔MoonBit 串序长度优先非字典序，手工比码点〕/ lane 恒显式 / 缺席槽
+  不发、字节恒稳）、`canonicalize`（String→String 一站规范形，只管形
+  不管律）、`emit_code`（gen 面 typed 镜像 = 编译期第二道静态门 + stubs
+  面回调骨架独立文件再生不覆写——gen 宪法 3 两界物理分离）。黄金门三钉：
+  结构同构（parse∘emit∘parse ≡ parse）/ canonical 字节钉（105 行入册）/
+  幂等（canonicalize² ≡ canonicalize）。罐 +6（EG1–EG6：同构 / 字节钉 /
+  幂等 / 两面分离 / 发射确定性 / 转义面往返），全仓 48 罐四后端绿。
+  〔补记：emit-01 入库笔漏落本条，rdf-01 役同笔补——提交说明与盘面
+  对账时勘出。〕
+- **TTL 投影 `sched_ttl`（rdf-01 役，拍三·「藏」而出）**：卷账 → 标准
+  Turtle 缝（B-11：自持薄发射器 / 缝 = 标准 `.ttl` / 消费归 bitbang8 语义
+  网家族——写不欠解析，当 oracle 不当引擎）。`emit_ttl` 纯函数（Ledger →
+  String，字节恒稳，零第三方）：命名空间 `urn:w5:1:`（协议钉版即命名
+  空间）；**词汇头闭集线序钉**——四列表 phases / lanes / annotations /
+  statuses，USA 线序 ack→nak→stall→snderr 钉死在缝上（B-18 收编：
+  wuxing 只钉序不释义，echo / 流式不进门）；annotations 自 `@sched`
+  数据表投影（词表即数据）。token 节 = RDF 空节点（跨文档零假合并）：
+  阳流 Transition + 阴流 Outcome 各一节，六字段守恒（HLC 三槽 ms /
+  counter / actor 逐槽——消费方可 ORDER BY 排卷序）；s/p/o 编码为 w5:
+  IRI 保 join 面（ASCII 不安全字符 %XX 单射编码，非 ASCII 直落）；骨肉
+  分离——evidence / metrics 恒字面量不入 join 面；两流不合流（阳段前
+  阴段后，join 键 阴.s 落 IRI 位，配对归消费方 SPARQL）；append 序即
+  发射序（追加序是信息，投影不折叠——阴格派生不落账在缝上同律）。
+  罐 +6（TT1–TT6：黄金字节钉 35 行 / 确定性 + 空账正形 / 编码面单射 +
+  CJK 直落 / 两流形状分离 / 线序钉 + annotations 单源 / append 序），
+  全仓 54 罐四后端绿。spec v0.4：§7 台账 B-3 / B-11 / B-18 落码位回填
+  ——**B-1..B-18 十八裁码面全落，调度器家族三拍毕**。

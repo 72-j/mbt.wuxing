@@ -1,0 +1,14 @@
+// sched_ttl:TTL 投影(拍三 rdf-01 役;B-11「藏」而出)。自持薄发射器——
+// 只读 Ledger 写标准 Turtle 文本,无 IO/无解析/无时钟/无 LLM(纯函数,
+// 字节恒稳)。缝 = 标准 .ttl:解析与查询归消费方 bitbang8 语义网家族
+//(化@8 分工律:写不欠解析——「用生态」不成立,本仓不当引擎);差分
+// oracle 候补另案。投影律:两流不合流(阳段在前阴段在后,join 键
+// 阴.s 落 IRI 位——配对归消费方 SPARQL,发射器不代折);append 序即
+// 发射序(追加序是信息,投影不折叠);六字段守恒(HLC 三槽+lane+phase+
+// SPO 逐槽落节点,provenance 不糊);闭集线序钉住词汇头四列表
+//(phases/lanes/annotations/statuses)——USA 线序住此缝(B-18),
+// wuxing 只钉序不释义。
+import {
+  "thy1016/wuxing/sched",
+  "thy1016/wuxing/w5",
+}

@@ -1,6 +1,8 @@
 # wuxing spec —— 结构事实与契约
 
-版本：**v0.3**（2026-12-27 拍一封段增 §七 调度器机面——**B-1..B-18
+版本：**v0.4**（2026-12-29 拍三 rdf-01 刷 §7 台账落码位——B-3 / B-11 /
+B-18 候位回填〔`sched_gen` / `sched_ttl`〕）；v0.3（2026-12-27 拍一封段增
+§七 调度器机面——**B-1..B-18
 入册**〔原 §七 血统顺移 §八〕；v0.2 同日用户令回灌增 §六 车道与说话者
 律〔承 B-15 + 四权分置〕；v0.1 立仓卷同日，协议 = w5:1 **受理封卷**
 〔同日，用户令「收封」——A-1..A-7 裁定随卷见 §3.7，A-2 收紧候 w5:2〕。
@@ -169,8 +171,8 @@
 > 判据面 = 设计评审卷 `scheduler_design_review_ming`（本地封卷：化@1..化@11
 > 十一轮 + 收封，**B-1..B-18 十八裁随卷封定**）。本节 = 入册形。码面已落：
 > `sched`（方言核 + 机芯 + 账）/ `sched_toml`（strict 适配）/ `sched_run`
-> （薄壳）/ `examples/dossier_machine`（范本机全链）；B-3 / B-11 两裁候
-> 拍二拍三落码。
+> （薄壳）/ `examples/dossier_machine`（范本机全链）/ `sched_gen`（拍二
+> 发射器）/ `sched_ttl`（拍三 TTL 投影）——十八裁码面全落。
 
 ### 7.1 四权分置与 step 四铁律
 
@@ -228,8 +230,9 @@ lane, 当时相位, s=效应引用, p ∈ 注族, o={status, evidence_ref, metri
 
 效应执行面可由 USA 事务承接；阴 token `o.status` 采 USA 门判四值闭集
 （Ack / Nak / Stall / Snderr）；echo / 流式不进门随缝收编；线序住 USA 缝
-（候 rdf-01）。定位一句话：**wuxing 管卷的一生，USA 管一拍的交易**——
-不是实现，同根同构收敛 + 分层互补。
+（`sched_ttl` 词汇头 `w5:statuses` 列表钉序——rdf-01 已落）。定位一句
+话：**wuxing 管卷的一生，USA 管一拍的交易**——不是实现，同根同构收敛 +
+分层互补。
 
 ### 7.6 裁定台账 B-1..B-18（随设计评审卷封定；编号唯一源）
 
@@ -237,7 +240,7 @@ lane, 当时相位, s=效应引用, p ∈ 注族, o={status, evidence_ref, metri
 |---|---|---|
 | B-1 | 状态槽读 B：phase = 状态的类型标签 | `StateSpec.phase`（恒 `@w5.Phase`） |
 | B-2 | SPO v1 注释层（可选三元组，缺席即语义） | `StateSpec.spo` |
-| B-3 | 发射器同仓闭环自持（moonactor 豁免形） | 候 emit-01（拍二） |
+| B-3 | 发射器同仓闭环自持（moonactor 豁免形） | `sched_gen`（拍二已落） |
 | B-4 | 收缝拒表律：decider 绑 agent 拒表红 | 车道门 `decider_not_human` |
 | B-5 | 方言无 model / prompt 字段 | strict 拒未知键（负控钉） |
 | B-6 | 范本机 = 卷宗评审机 | step 罐 fixture + `examples/dossier_machine` |
@@ -245,14 +248,14 @@ lane, 当时相位, s=效应引用, p ∈ 注族, o={status, evidence_ref, metri
 | B-8 | AC 列在生 + Evolution Log | `PhasePolicies.sheng.ac` |
 | B-9 | 任务粒度角色标签 | `Role`（lane:name）+ 臂 lane |
 | B-10 | 车道门：Ev 携 lane，收臂恒 human | 车道门 + `step` `LaneMismatch` |
-| B-11 | TTL 出口形：自持薄发射器 / TOML 真源 / 缝 = 标准 .ttl / 消费归 bitbang8 | 候 rdf-01（拍三） |
+| B-11 | TTL 出口形：自持薄发射器 / TOML 真源 / 缝 = 标准 .ttl / 消费归 bitbang8 | `sched_ttl/emit_ttl`（拍三已落） |
 | B-12 | 两层两律：方言 strict / 协议恒容 | `sched_toml` unknown_key；w5 恒容不动 |
 | B-13 | token 事件本体律（六字段五律） | `Token` + `Ledger` fold |
 | B-14 | 事件语义槽律：Ev + 出处三分 | `Ev` + step quads 组装 |
 | B-15 | 会话媒介律：说话者轮换皆 caller、机器恒 callee | spec §六（已回灌）+ 薄壳消费面 |
 | B-16 | 阴阳账律（配对不合流 / 旁门无枪机 / 骨肉分离） | `record_outcome` + `OutcomeToken` |
 | B-17 | 阴阳基数律（相位轮 1:1 / 执行轮 1:N / 阴格派生） | `MachineState.round` + `yin_cells` |
-| B-18 | USA 承接律（status 四值闭集 / 分层互补） | `Status` 枚举；线序住 USA 缝候 rdf-01 |
+| B-18 | USA 承接律（status 四值闭集 / 分层互补） | `Status` 枚举；线序钉 `w5:statuses` 列（`sched_ttl` 词汇头） |
 
 ## 八、血统
 
