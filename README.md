@@ -8,7 +8,8 @@ JSON 或 frontmatter，任何编辑器可读。
 > (Propose → Grow → Review → Decide → Archive)
 
 > **状态**：协议 w5:1 受理封卷（2026-12-27，裁定台账见
-> [spec.md](spec.md) §3.7）；本仓 0.0.1，候发版。
+> [spec.md](spec.md) §3.7）；本仓 0.0.1 已上册
+> （[mooncakes.io](https://mooncakes.io/docs/thy1016/wuxing/)）。
 
 ## 相位
 
@@ -42,7 +43,9 @@ CJK 单字为正典，数字为 ASCII 场正典；字母（P/M/R/H/A）与全拼
 
 ## 安装
 
-候发版。届时 `moon add thy1016/wuxing`；现可源码依赖。
+```
+moon add thy1016/wuxing
+```
 
 ## 快速上手
 
