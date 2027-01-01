@@ -255,7 +255,7 @@ test "P2 归一守恒：四族别名五态各落正典相位（经 @w5.alias_tab
 ///|
 test "P3 strict 守恒：未知键恒红（B-12 方言层早红早便宜）" {
   // root 级 model 键（B-5 面：model 恒不入方言——前置裸键合法 TOML）
-  let t1 = "model = \"gpt-4\"\n\n" + golden_toml()
+  let t1 = "model = \"any-model\"\n\n" + golden_toml()
   assert_true(parse_codes(t1).contains("wellformed/unknown_key"))
   assert_true(has_detail(t1, "root.model"))
   // states.draft 内 prompt 键

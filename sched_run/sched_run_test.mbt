@@ -157,7 +157,7 @@ test "RA2 拒不中断：坏事件与坏车道逐拍记录，脚本走完交全�
 
 ///|
 test "RA3 一站 run_toml：坏 TOML 恒 Err（两层 issue 全量）" {
-  let bad = "[lifecycle]\nmodel = \"gpt-4\"\n"
+  let bad = "[lifecycle]\nmodel = \"any-model\"\n"
   match @sched_run.run_toml(bad, [], _ => true) {
     Ok(_) => assert_true(false)
     Err(issues) => assert_true(!issues.is_empty())
