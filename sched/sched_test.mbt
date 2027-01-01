@@ -324,3 +324,17 @@ test "S6 排序守恒：同错序输入两验报告恒等（回放确定性）" 
   assert_true(r1[2].gate is @sched.LaneGate)
   assert_true(r1[0].code <= r1[1].code)
 }
+
+///|
+test "S8 钉版 w5:2 正控（A-2 转正）：良构门识 w5:1/w5:2 两钉" {
+  let b = { ..green_spec(), protocol: "w5:2", }
+  assert_true(
+    !codes_of(@sched.validate(b)).contains("wellformed/protocol_unknown"),
+  )
+  // 存量 w5:1 表不破（升版温和——方言语义两版无差）
+  assert_true(
+    !codes_of(@sched.validate(green_spec())).contains(
+      "wellformed/protocol_unknown",
+    ),
+  )
+}

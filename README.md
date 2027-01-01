@@ -7,8 +7,8 @@ JSON 或 frontmatter，任何编辑器可读。
 > wuxing · the w5 five-phase document lifecycle protocol
 > (Propose → Grow → Review → Decide → Archive)
 
-> **状态**：协议 w5:1 受理封卷（2026-12-27，裁定台账见
-> [spec.md](spec.md) §3.7）；本仓 0.0.1 已上册
+> **状态**：协议 w5:1 受理封卷（2026-12-27）→ **w5:2**（2027-01-01，
+> A-2 转正；裁定台账见 [spec.md](spec.md) §3.7）；本仓 0.0.1 已上册
 > （[mooncakes.io](https://mooncakes.io/docs/thy1016/wuxing/)）。
 
 ## 相位
@@ -24,7 +24,7 @@ JSON 或 frontmatter，任何编辑器可读。
 | 藏 | 5 | cang | Cang | 归档钉 + 卷封 | 机器为主 |
 
 CJK 单字为正典，数字为 ASCII 场正典；字母（P/M/R/H/A）与全拼是兼容面，
-大小写不敏感。
+大小写不敏感。字母族（w5:2）须 `@刻度` 或冒号——`A second pass` 不认标。
 
 ## 包结构
 
@@ -58,7 +58,7 @@ let blocks = [
   "R@1 评审",
   "化@2 二轮",
   "收 受理",
-  "藏 w5:1 · doc:d1",
+  "藏 w5:2 · doc:d1",
 ]
 let report = @w5.check(blocks)
 assert_true(report.qualified()) // 已封 ∧ 零违例
@@ -101,11 +101,11 @@ moon check --deny-warn && moon test     # 缺省后端（native）
 moon test --target wasm-gc              # 其余后端同形（wasm / js）
 ```
 
-四后端全绿，54 项测试。
+四后端全绿，55 项测试。
 
 ## 演进位
 
-- **协议**：w5:1 已封卷；A-2 字母族收紧候 w5:2（[spec.md](spec.md) §3.7）。
+- **协议**：w5:1 封卷 → **w5:2**（2027-01-01，A-2 字母族收紧转正；裁定台账见 [spec.md](spec.md) §3.7）。
 - **调度器**：方言核、机芯、账、薄壳、发射器、TTL 投影全链已落；
   裁定台账 B-1..B-18 见 [spec.md](spec.md) §7.6。
 - **编辑器**：相位升格块 attr 与 ledger 钉导出（moonlineage 为首个消费方）。

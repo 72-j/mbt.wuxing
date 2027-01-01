@@ -86,12 +86,13 @@ pub fn validate(spec : MachineSpec) -> Array[SpecIssue] {
 ///|
 /// ① 良构门：钉版 / 外键 / 词表成员 / 名引用格律 / 值域
 fn gate_wellformed(spec : MachineSpec, issues : Array[SpecIssue]) -> Unit {
-  // 机头：律面钉版（验证器据此选律——v1 只识 w5:1）+ 在途上限值域
-  if spec.protocol != "w5:1" {
+  // 机头：律面钉版（验证器据此选律——v2 识 w5:1/w5:2 两钉，存量表不破；
+  // w5:2 = A-2 字母族收紧，只改块标解析，调度器方言语义两版无差）
+  if spec.protocol != "w5:1" && spec.protocol != "w5:2" {
     issues.push({
       gate: WellFormed,
       code: "protocol_unknown",
-      detail: "lifecycle.protocol = \"\{spec.protocol}\"——v1 只识 w5:1",
+      detail: "lifecycle.protocol = \"\{spec.protocol}\"——识 w5:1/w5:2",
     })
   }
   if spec.max_open < 1 {

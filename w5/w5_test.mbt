@@ -33,8 +33,8 @@ test "L1 归一守恒：四族相位标恒落五相位（最长匹配 + 大小�
     ("P@1 别名", @w5.Sheng),
     ("M@2 里程碑", @w5.Zhang),
     ("R@1 评审", @w5.Hua),
-    ("H 受理", @w5.Shou),
-    ("A w5:1", @w5.Cang),
+    ("H: 受理", @w5.Shou),
+    ("A: w5:1", @w5.Cang),
     ("sheng 全拼", @w5.Sheng),
     ("ZHANG@3 大小写不敏感", @w5.Zhang),
     ("Chang 长双读兼容", @w5.Zhang),
@@ -54,7 +54,7 @@ test "L1 归一守恒：非相位标恒 None（演进键——未知前缀永不
   let cases = [
     "", "生长化收藏", "hua", "生", "1. 有序列表", "6 越界数字", "x hua 非行首",
     "h@ 无数字刻度", "@1 无相位标", " 行首空白", "sheng, 分隔守卫",
-    "hua,分隔守卫", "pmrha 连写",
+    "hua,分隔守卫", "pmrha 连写", "A second pass", "h 受理", "P 别名空白",
   ]
   for block in cases {
     assert_true(@w5.parse_mark(block) is None)
@@ -72,7 +72,8 @@ test "L2 文法守恒：刻度 / 分隔 / 内容切分" {
   let m2 = @w5.parse_mark("化@2：评审意见").unwrap()
   assert_eq(m2.tick, Some(2))
   assert_eq(m2.content, "评审意见")
-  let m3 = @w5.parse_mark("H   受理  ").unwrap()
+  // w5:2：单字母族空白分隔剥夺——多空白折叠断言改冒号形载体
+  let m3 = @w5.parse_mark("H:   受理  ").unwrap()
   assert_eq(m3.phase, Some(@w5.Shou))
   assert_eq(m3.tick, None)
   assert_eq(m3.content, "受理")
@@ -197,8 +198,18 @@ test "L5 全性守恒：解析恒全——小字母表穷举 0..3 长串零 abor
 }
 
 ///|
-test "L6 已知误标面钉（A-2 候裁）：字母族行首撞英文句" {
-  // 协议字面（字母族大小写不敏感）：行首「A 」读作藏相位标——英文句
-  // 「A second pass」被标为藏。本罐钉现状使风险显形；裁定后随改。
-  assert_eq(mark_phase("A second pass"), Some(@w5.Cang))
+test "L6 翻案（A-2 转正 w5:2）：单字母族空白分隔剥夺" {
+  // w5:1 旧律：行首「A 」读作藏相位标——英文句「A second pass」被标为藏
+  // （候裁期钉现状使风险显形）。w5:2 收紧（2027-01-01 用户令「继续役」
+  // 实施）：单字母族（P/M/R/H/A）空白分隔剥夺，须 @刻度 或冒号。
+  assert_eq(mark_phase("A second pass"), None)
+  assert_eq(mark_phase("h 受理"), None)
+  // 冒号 / @ 形照常认标；全拼 / CJK / 数字不受累
+  assert_eq(mark_phase("A: w5:1"), Some(@w5.Cang))
+  assert_eq(mark_phase("a:w5:1 小写半角"), Some(@w5.Cang))
+  assert_eq(mark_phase("H：受理 全角"), Some(@w5.Shou))
+  assert_eq(mark_phase("P@1 别名"), Some(@w5.Sheng))
+  assert_eq(mark_phase("sheng 全拼不受累"), Some(@w5.Sheng))
+  assert_eq(mark_phase("1 数字族不受累"), Some(@w5.Sheng))
+  assert_eq(mark_phase("生 CJK 不受累"), Some(@w5.Sheng))
 }

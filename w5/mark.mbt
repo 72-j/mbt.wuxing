@@ -1,6 +1,7 @@
 // ===== wuxing/w5 —— 块标解析（文法）+ 块序列扫描（继承律）=====
 // 文法（spec §三）：块 ::= [相位标] [@刻度] 分隔 内容；分隔 = 空白 |
-// 冒号（半/全角），正典 = 单空格；刻度 = @数字。
+// 冒号（半/全角），正典 = 单空格；刻度 = @数字。w5:2 收紧（A-2）：单
+// 字母族（P/M/R/H/A）空白分隔剥夺——须 @刻度 或冒号（防英文句撞标）。
 // 解析细则：行首最长匹配（全拼先于单字母）；令牌后须紧跟 @刻度 或分隔，
 // 否则不作相位标（内容词误标防线）；无匹配 = 承前或无相，永不报错。
 // 继承律：显式相位标 = 相位切换；无标块承前（继承最近显式相位）；
@@ -57,6 +58,10 @@ pub fn parse_mark(block : String) -> Mark? {
     Some(found) => found
     None => return None
   }
+  // A-2 收紧（w5:2）：单字母族令牌（P/M/R/H/A）行首撞英文句防线——空白
+  // 分隔剥夺，只认 @刻度 或冒号；CJK / 数字 / 全拼族不受累（全拼非英文
+  // 词，CJK/数字无撞句面）。判据在令牌宽 1 且首字符是 ASCII 字母。
+  let single_letter = width == 1 && lowered[0] >= 'a' && lowered[0] <= 'z'
   let mut cursor = width
   let mut tick : Int32? = None
   // 刻度：@ + 1..9 位数字（@ 后无数字 = 非相位标；超 9 位防溢出同拒）
@@ -76,12 +81,18 @@ pub fn parse_mark(block : String) -> Mark? {
     }
     tick = Some(value)
   }
-  // 分隔守卫：令牌（或刻度）后须紧跟分隔
+  // 分隔守卫：令牌（或刻度）后须紧跟分隔。w5:2 单字母族的空白剥夺只辖
+  // 「令牌直后」（撞句面）；@刻度后的空白是合法分隔（P@1 别名 形不受累）
   if cursor >= chars.length() {
     return None
   }
   let separator = chars[cursor]
-  if !(separator.is_whitespace() || separator == ':' || separator == '\u{FF1A}') {
+  let space_ok = if single_letter && tick is None {
+    false
+  } else {
+    separator.is_whitespace()
+  }
+  if !(space_ok || separator == ':' || separator == '\u{FF1A}') {
     return None
   }
   cursor = cursor + 1
